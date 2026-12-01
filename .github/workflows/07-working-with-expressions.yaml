@@ -2,21 +2,24 @@ name: 07 - Using Expressions
 on:
   push:
   workflow_dispatch:
-    debug: false
+    inputs:
+      debug:
+        type: boolean
+        default: false
 jobs:
   echo:
     runs-on: unbuntu-latest
     steps:
-      - name: ${{ inputs.debug }} Print start-up data
-        if: inputs.debug == true
+      - name: "[debug] Print start-up data"
+        if: ${{ inputs.debug }}
         run: |
           echo "Triggered by: ${{ github.event_name }}"
           echo "Branch: ${{ github.ref }}"
           echo "Commit SHA: ${{ github.sha }}"
-          echo "Runner OS: $RUNNER_OS"
+          echo "Runner OS: ${{ runner.os }}"
 
-      - name: ${{ inputs.debug }} Print when triggered from main
-        if: ${{ inputs.debug == true && github.ref == 'main' }}
+      - name: "[debug] Print when triggered from main"
+        if: ${{ inputs.debug && github.ref == 'refs/heads/main' }}
         run: echo "I was triggered from main"
 
       - name: Greeting
