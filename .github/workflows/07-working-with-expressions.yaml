@@ -13,7 +13,7 @@ jobs:
           echo "Triggered by: ${{ github.eventname }}"
           echo "Branch: ${{ github.ref }}"
           echo "Commit SHA: ${{ github.sha }}"
-          echo "Runner OS: ${{ RUNNER_OS }}"
+          echo "Runner OS: $RUNNER_OS"
 
       - name: ${{ inputs.debug }} Print when triggered from main
         if: ${{ inputs.debug }} == true && ${{ github.ref }} == "main"
